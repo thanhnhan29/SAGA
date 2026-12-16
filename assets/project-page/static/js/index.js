@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMobileNav();
   initAbstractDisclosure();
   initComparisonTheater();
   initGalleryFilters();
@@ -12,17 +13,42 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollspy();
 });
 
+function initMobileNav() {
+  const nav = document.querySelector('.site-nav');
+  const toggle = document.getElementById('navToggle');
+  if (!nav || !toggle) return;
+
+  const setOpen = (open) => {
+    nav.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.innerHTML = `<i class="fas ${open ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+  };
+
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  nav.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+}
+
 function initAbstractDisclosure() {
   const toggle = document.getElementById('abstractToggle');
   const content = document.getElementById('abstractContent');
   const label = document.getElementById('abstractToggleLabel');
   if (!toggle || !content || !label) return;
 
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    content.hidden = !open;
+    label.textContent = open ? 'Hide abstract' : 'Show abstract';
+  };
+
+  // Open by default on wide screens; keep collapsed on phones.
+  setOpen(window.matchMedia('(min-width: 769px)').matches);
+
   toggle.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    content.hidden = isOpen;
-    label.textContent = isOpen ? 'Show abstract' : 'Hide abstract';
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
 }
 
@@ -32,52 +58,52 @@ function initAbstractDisclosure() {
 
 const PRESETS = [
   {
-    id: 'cyberpunk_robot',
-    name: 'Cyberpunk Robot',
-    length: '5s',
-    baseline: './static/videos/comparisons/5s/baseline/cyberpunk_robot.mp4',
-    saga: './static/videos/comparisons/5s/saga/cyberpunk_robot.mp4',
-    prompt: 'A cyberpunk-style illustration depicting a lone robot navigating a neon-lit cityscape. The robot stands tall with sleek, metallic armor, adorned with blinking lights and wires. Its eyes, glowing with a deep blue hue, scan the surroundings with curiosity.'
-  },
-  {
-    id: 'alley_tsunami',
-    name: 'Alley Tsunami',
-    length: '5s',
-    baseline: './static/videos/comparisons/5s/baseline/alley_tsunami.mp4',
-    saga: './static/videos/comparisons/5s/saga/alley_tsunami.mp4',
-    prompt: 'A dramatic and dynamic scene in the style of a disaster movie, depicting a powerful tsunami rushing through a narrow alley in Bulgaria. The water is turbulent and chaotic, with waves crashing violently.'
-  },
-  {
-    id: 'corgi_beach',
-    name: 'Corgi on Maui Beach',
-    length: '10s',
-    baseline: './static/videos/comparisons/10s/baseline/corgi_beach.mp4',
-    saga: './static/videos/comparisons/10s/saga/corgi_beach.mp4',
-    prompt: 'A vibrant and lively vlog-style photo of a corgi in tropical Maui, showcasing the dog energetically filming itself on a sandy beach with turquoise waters under bright sunshine. Continuous 10-second rollout.'
-  },
-  {
     id: 'dandelion_macro',
-    name: 'Dandelion Macro Zoom',
+    name: 'Hyper-Speed Train Window',
     length: '10s',
     baseline: './static/videos/comparisons/10s/baseline/dandelion_macro.mp4',
     saga: './static/videos/comparisons/10s/saga/dandelion_macro.mp4',
-    prompt: 'A hyper-realistic macro photograph capturing the intricate details of a dandelion, continuous long-horizon autoregressive rollout over 10 seconds without drift or structural collapse.'
+    prompt: 'A hyper-realistic digital art piece capturing an internal window view inside a high-speed train moving through an old European city. The train interior is sleek and modern, with passengers seated in comfortable leather seats, some reading books or using laptops. The window frame is clear, showing the bustling streets and historic buildings of the city rushing past at incredible speed. The cityscape features ancient cobblestone streets, ornate facades, and spires of medieval churches, with people walking hurriedly and horse-drawn carriages passing by. The train\'s motion is vividly depicted, creating a sense of dynamic movement and adventure. The background is richly detailed, with the cityscape blurred and streaked, emphasizing the train\'s speed. The overall atmosphere is both futuristic and nostalgic, blending modern technology with historical charm. A wide-angle shot from inside the train, capturing the motion and the cityscape outside.'
+  },
+  {
+    id: 'cyberpunk_robot',
+    name: 'Parisian Café Portrait',
+    length: '5s',
+    baseline: './static/videos/comparisons/5s/baseline/cyberpunk_robot.mp4',
+    saga: './static/videos/comparisons/5s/saga/cyberpunk_robot.mp4',
+    prompt: 'A cinematic 35mm film-style extreme close-up of a gray-haired man in his 60s, deeply engrossed in thought about the history of the universe as he sits at a Parisian café. His weathered face, adorned with a full beard, conveys a professorial air. His eyes are fixed on people walking off-screen, lost in contemplation. He is dressed in a woolen suit coat and a button-down shirt, wearing a brown beret and glasses. The background showcases the bustling Parisian streets and cityscape, with golden light illuminating the scene. The depth of field creates a sense of depth, and the lighting is cinematic, highlighting his subtle, closed-mouth smile as if he has just discovered the answer to life\'s mysteries. A medium shot with a slight overhead angle.'
+  },
+  {
+    id: 'alley_tsunami',
+    name: 'Cliffside Castle FPV',
+    length: '5s',
+    baseline: './static/videos/comparisons/5s/baseline/alley_tsunami.mp4',
+    saga: './static/videos/comparisons/5s/saga/alley_tsunami.mp4',
+    prompt: 'An FPV drone shot capturing a majestic castle perched on a rocky cliff. The camera moves swiftly, revealing intricate stone walls, towering towers, and detailed gargoyles. The castle is partially shrouded in mist, adding a sense of mystery and grandeur. The cliff backdrop features jagged rocks and lush greenery, with patches of sunlight breaking through the clouds. The overall scene has a vivid and dynamic feel, with the camera angle emphasizing the height and imposing presence of the castle.'
+  },
+  {
+    id: 'corgi_beach',
+    name: 'Tabby Cat in Garden',
+    length: '10s',
+    baseline: './static/videos/comparisons/10s/baseline/corgi_beach.mp4',
+    saga: './static/videos/comparisons/10s/saga/corgi_beach.mp4',
+    prompt: 'A cinematic and grainy photograph captures a white and orange tabby cat joyfully darting through a dense garden, as if chasing something. The cat’s eyes are wide and filled with happiness as it jogs forward, scanning the branches, flowers, and leaves. The narrow path winds between the lush greenery, and the scene is captured from a ground-level angle, providing a low and intimate perspective. The image has warm tones and a subtle grainy texture, with scattered daylight filtering through the leaves and plants above, creating a warm contrast that highlights the cat’s orange fur. The shot is clear and sharp, with a shallow depth of field that focuses solely on the cat’s movements and expressions.'
   },
   {
     id: 'floating_balloon',
-    name: 'Floating Red Balloon',
+    name: 'Underwater Tunnel FPV',
     length: '5s',
     baseline: './static/videos/comparisons/5s/baseline/floating_balloon.mp4',
     saga: './static/videos/comparisons/5s/saga/floating_balloon.mp4',
-    prompt: 'A handheld tracking shot following a red balloon floating above the ground in an abandoned street. The balloon drifts gracefully, its bright red color contrasting sharply against the decaying urban background.'
+    prompt: 'A first-person view (FPV) shot zooming through a narrow tunnel, transitioning into a vibrant underwater world. The tunnel walls are illuminated by colorful lights, creating a mesmerizing effect. Inside the tunnel, bubbles rise gently, and seaweed sways gracefully. The underwater space is filled with a variety of colorful fish swimming around, including neon blue tangs and vibrant orange clownfish. Coral reefs in shades of pink, purple, and green add depth and texture to the scene. The water is clear, allowing visibility of the diverse marine life. The camera angle is slightly tilted, capturing the excitement and adventure of the journey.'
   },
   {
     id: 'underwater_city',
-    name: 'Underwater City FPV',
+    name: 'Blooming Warehouse',
     length: '5s',
     baseline: './static/videos/comparisons/5s/baseline/underwater_city.mp4',
     saga: './static/videos/comparisons/5s/saga/underwater_city.mp4',
-    prompt: 'A dynamic FPV aerial view of a vibrant underwater suburban neighborhood, where colorful corals line the streets. The camera moves swiftly, capturing the intricate details of the coral formations.'
+    prompt: 'A dynamic and surreal scene from a conceptual digital art piece, showcasing an empty warehouse where flora suddenly bursts forth from the ground, transforming the space. The warehouse walls remain exposed brick, but green vines and flowers rapidly cover the floors and walls, creating a chaotic yet vibrant explosion of nature. The camera angle is from a low, sweeping perspective, capturing the full extent of the transformation. The background features a mix of old machinery and newer plant life, with sunlight filtering through gaps in the roof, casting a dappled light pattern on the scene. The overall style is hyper-realistic with a touch of magical realism, emphasizing the sudden and dramatic change.'
   }
 ];
 
@@ -92,6 +118,8 @@ function initComparisonTheater() {
   const timeDisplay = document.getElementById('timeDisplay');
   const activePromptText = document.getElementById('activePromptText');
   const presetTabs = document.getElementById('presetTabs');
+  const promptMore = document.getElementById('promptMore');
+  const promptContent = activePromptText ? activePromptText.parentElement : null;
 
   let currentSpeed = 1.0;
   let isPlaying = false;
@@ -121,6 +149,7 @@ function initComparisonTheater() {
     // Update Prompt
     if (activePromptText) {
       activePromptText.textContent = preset.prompt;
+      updatePromptClamp();
     }
 
     // Set video sources
@@ -151,6 +180,26 @@ function initComparisonTheater() {
 
     sideVideoBase.addEventListener('loadeddata', onLoaded, { once: true });
     sideVideoSaga.addEventListener('loadeddata', onLoaded, { once: true });
+  }
+
+  // Long prompts collapse to three lines with a "Show more" toggle.
+  function setPromptExpanded(expanded) {
+    promptContent.classList.toggle('is-clamped', !expanded);
+    promptMore.setAttribute('aria-expanded', String(expanded));
+    promptMore.textContent = expanded ? 'Show less' : 'Show more';
+  }
+
+  function updatePromptClamp() {
+    if (!promptMore || !promptContent) return;
+    setPromptExpanded(false);
+    promptMore.hidden = activePromptText.scrollHeight <= activePromptText.clientHeight + 1;
+    if (promptMore.hidden) promptContent.classList.remove('is-clamped');
+  }
+
+  if (promptMore) {
+    promptMore.addEventListener('click', () => {
+      setPromptExpanded(promptMore.getAttribute('aria-expanded') !== 'true');
+    });
   }
 
   function getActiveVideos() {
@@ -280,19 +329,24 @@ function initGalleryFilters() {
     });
   });
 
-  // Auto-play videos on hover for a preview feel
-  cards.forEach(card => {
-    const video = card.querySelector('video');
-    if (!video) return;
+  // Play videos while they are in view (works on touch screens, unlike hover)
+  const videos = Array.from(cards).map(card => card.querySelector('video')).filter(Boolean);
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(video => video.play().catch(() => {}));
+    return;
+  }
 
-    card.addEventListener('mouseenter', () => {
-      video.play().catch(() => {});
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) {
+        target.play().catch(() => {});
+      } else {
+        target.pause();
+      }
     });
+  }, { threshold: 0.5 });
 
-    card.addEventListener('mouseleave', () => {
-      video.pause();
-    });
-  });
+  videos.forEach(video => observer.observe(video));
 }
 
 // ============================================================================

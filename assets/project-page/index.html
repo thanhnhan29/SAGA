@@ -38,19 +38,15 @@
   <nav class="site-nav" role="navigation" aria-label="main navigation">
     <div class="nav-container">
       <a href="#" class="nav-brand">
-        <svg viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="14" fill="#0f172a"/>
-          <path d="M12 44C20 44 24 20 32 20C40 20 44 44 52 44" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M12 36C22 36 26 28 32 28C38 28 42 36 52 36" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>
-          <circle cx="32" cy="20" r="4.5" fill="#f59e0b"/>
-          <circle cx="12" cy="44" r="3.5" fill="#38bdf8"/>
-          <circle cx="52" cy="44" r="3.5" fill="#38bdf8"/>
-        </svg>
         <span>SAGA</span>
         <span class="nav-badge">ACCV 2026</span>
       </a>
 
-      <ul class="nav-links">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
         <li><a href="#overview" class="nav-link">Overview</a></li>
         <li><a href="#comparison" class="nav-link">Comparison</a></li>
         <li><a href="#methodology" class="nav-link">Methodology</a></li>
@@ -198,10 +194,10 @@
 
       <!-- Active Prompt Callout -->
       <div class="active-prompt-box">
-        <i class="fas fa-terminal prompt-icon"></i>
         <div class="prompt-text-content">
-          <strong>Text Prompt:</strong>
+          <strong>Prompt</strong>
           <span id="activePromptText">Loading prompt...</span>
+          <button class="prompt-more" id="promptMore" type="button" aria-expanded="false" hidden>Show more</button>
         </div>
       </div>
     </div>
@@ -351,7 +347,9 @@
     </div>
 
     <!-- VBench Results Table -->
+    <p class="table-swipe-hint" aria-hidden="true"><i class="fas fa-arrows-left-right"></i> Swipe the table to see all metrics</p>
     <div class="table-responsive-wrapper">
+      <div class="table-scroll">
       <table class="vbench-table">
         <thead>
           <tr>
@@ -368,10 +366,10 @@
         </thead>
         <tbody>
           <tr class="group-row">
-            <td colspan="9">Autoregressive-Diffusion Hybrid Baselines</td>
+            <td colspan="9"><span>Autoregressive-Diffusion Hybrid Baselines</span></td>
           </tr>
           <tr>
-            <td><strong>CausVid</strong> (CVPR 2025)</td>
+            <td><strong>CausVid</strong><small class="venue">CVPR 2025</small></td>
             <td class="num">1.3B</td>
             <td class="num">95.91</td>
             <td class="num">96.46</td>
@@ -382,7 +380,7 @@
             <td class="num">67.23</td>
           </tr>
           <tr>
-            <td><strong>Self-Forcing</strong> (NeurIPS 2025)</td>
+            <td><strong>Self&#8209;Forcing</strong><small class="venue">NeurIPS 2025</small></td>
             <td class="num">1.3B</td>
             <td class="num">95.60</td>
             <td class="num">96.20</td>
@@ -393,7 +391,7 @@
             <td class="num">69.60</td>
           </tr>
           <tr>
-            <td><strong>Causal-Forcing</strong> (ICML 2026)</td>
+            <td><strong>Causal&#8209;Forcing</strong><small class="venue">ICML 2026</small></td>
             <td class="num">1.3B</td>
             <td class="num">95.43</td>
             <td class="num">96.15</td>
@@ -405,7 +403,7 @@
           </tr>
 
           <tr class="group-row">
-            <td colspan="9">Our Stabilized Backbones (+ SAGA)</td>
+            <td colspan="9"><span>Our Stabilized Backbones (+ SAGA)</span></td>
           </tr>
           <tr class="saga-row">
             <td><strong>CausVid + SAGA</strong></td>
@@ -419,7 +417,7 @@
             <td class="num">67.46</td>
           </tr>
           <tr class="saga-row">
-            <td><strong>Self-Forcing + SAGA</strong></td>
+            <td><strong>Self&#8209;Forcing + SAGA</strong></td>
             <td class="num">1.3B</td>
             <td class="num"><span class="second-val">96.63</span></td>
             <td class="num"><span class="best-val">96.95</span></td>
@@ -430,7 +428,7 @@
             <td class="num"><span class="second-val">70.51</span></td>
           </tr>
           <tr class="saga-row">
-            <td><strong>Causal-Forcing + SAGA</strong></td>
+            <td><strong>Causal&#8209;Forcing + SAGA</strong></td>
             <td class="num">1.3B</td>
             <td class="num">96.13</td>
             <td class="num">96.57</td>
@@ -442,6 +440,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div class="table-legend">
         <span><strong>SC:</strong> Subject Consistency</span>
@@ -509,30 +508,6 @@
       </figure>
     </div>
 
-    <!-- Efficiency Callout Banner -->
-    <div class="efficiency-banner">
-      <div class="efficiency-text">
-        <h4><i class="fas fa-microchip"></i> Negligible Inference Overhead</h4>
-        <p>
-          Because SAGA operates exclusively via closed-form Slepian linear projections and lightweight kinematic loss during denoising, it adds virtually zero computational penalty to the base generative model.
-        </p>
-      </div>
-
-      <div class="efficiency-stats">
-        <div class="stat-item">
-          <div class="stat-num">+0.21%</div>
-          <div class="stat-lbl">Latency Overhead</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">+8.2 MB</div>
-          <div class="stat-lbl">VRAM Footprint</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">0</div>
-          <div class="stat-lbl">Retraining Needed</div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ========================================================================
@@ -543,7 +518,7 @@
       <div class="section-label">Visual Gallery</div>
       <h2 class="section-title">Diverse Generation Showcase</h2>
       <p class="section-subtitle">
-        Hover to preview or explore how SAGA generalizes across diverse styles, camera dynamics, and long-horizon narratives.
+        Videos play as they scroll into view. Explore how SAGA generalizes across diverse styles, camera dynamics, and long-horizon narratives.
       </p>
     </div>
 
@@ -560,7 +535,7 @@
       <!-- Item 1: Van Gogh Beach -->
       <div class="gallery-card" data-category="art">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/vangogh_coastal_beach.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/vangogh_coastal_beach.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Artistic Style</span>
@@ -571,7 +546,7 @@
       <!-- Item 2: Van Gogh Seine -->
       <div class="gallery-card" data-category="art">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/vangogh_seine_river.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/vangogh_seine_river.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Artistic Style</span>
@@ -582,7 +557,7 @@
       <!-- Item 3: Van Gogh Selfie -->
       <div class="gallery-card" data-category="art">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/vangogh_selfie.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/vangogh_selfie.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Artistic Style</span>
@@ -593,7 +568,7 @@
       <!-- Item 4: Cyberpunk Beijing Robot -->
       <div class="gallery-card" data-category="scifi">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/cyberpunk_beijing_robot.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/cyberpunk_beijing_robot.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Sci-Fi &amp; Cyberpunk</span>
@@ -604,7 +579,7 @@
       <!-- Item 5: Corgi in Park Sunset -->
       <div class="gallery-card" data-category="nature">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/corgi_park_sunset.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/corgi_park_sunset.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Animals &amp; Nature</span>
@@ -615,7 +590,7 @@
       <!-- Item 6: Two Pandas Discussing Paper -->
       <div class="gallery-card" data-category="nature">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/pandas_academic_paper.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/pandas_academic_paper.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Nature &amp; Conceptual</span>
@@ -626,7 +601,7 @@
       <!-- Item 7: Snow Rocky Mountains -->
       <div class="gallery-card" data-category="nature">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/snow_rocky_canyon.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/snow_rocky_canyon.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Landscapes</span>
@@ -637,7 +612,7 @@
       <!-- Item 8: Fantasy Landscape Rabbit -->
       <div class="gallery-card" data-category="art">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/fantasy_rabbit_robe.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/fantasy_rabbit_robe.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Fantasy</span>
@@ -648,7 +623,7 @@
       <!-- Item 9: Gwen Stacy Reading -->
       <div class="gallery-card" data-category="scifi">
         <div class="gallery-video-wrapper">
-          <video src="./static/videos/aesthetic/gwen_stacy_reading.mp4" loop muted playsinline></video>
+          <video src="./static/videos/aesthetic/gwen_stacy_reading.mp4" loop muted playsinline preload="metadata"></video>
         </div>
         <div class="gallery-card-info">
           <span class="gallery-card-tag">Character &amp; Animation</span>
@@ -662,7 +637,7 @@
       <h3>Qualitative Frame Rollout Comparison (Paper Figure)</h3>
       <p>Continuous sequential frame comparisons highlighting baseline temporal drift and deformation versus SAGA's sustained structural coherence.</p>
       <div class="figure-img-wrapper" data-zoomable>
-        <img src="./static/images/saga_rollout_comparison_grid.png" alt="Qualitative frame comparison grid">
+        <img src="./static/images/saga_rollout_comparison_grid.webp" alt="Qualitative frame comparison grid">
         <span class="zoom-hint"><i class="fas fa-search-plus"></i> Click to Zoom Full Resolution</span>
       </div>
     </div>
@@ -725,9 +700,6 @@
 
       <p style="margin-bottom: 0.5rem;">
         <strong>SAGA Project</strong> &bull; University of Science, VNU-HCM &amp; University of Dayton &bull; ACCV 2026
-      </p>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
-        This project page template is enhanced with bespoke modern frontend engineering, dual-video synchronization, and accessible responsive styling.
       </p>
     </div>
   </footer>
